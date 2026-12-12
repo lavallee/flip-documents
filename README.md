@@ -2,16 +2,17 @@
 
 Save an original document from its URL, then optionally derive Markdown with
 [MarkItDown](https://github.com/microsoft/markitdown). The commands work without
-Flip. The Flip bundle adds an evidence workflow and a skill; it never activates
+[Flip](https://lavallee.github.io/flip/) ([`lavallee/flip`](https://github.com/lavallee/flip)).
+The Flip bundle adds an evidence workflow and a skill; it never activates
 commands or changes machine configuration.
 
 Version 0.2.0 adds structured spreadsheet extraction. Capture uses Python's standard library.
 Extraction is an optional adapter to a broader maintained converter.
 
 ```sh
-pip install .
+uv tool install git+https://github.com/lavallee/flip-documents
 flip-documents capture https://example.org/report.pdf ./capture
-pip install '.[markitdown]'
+uv tool install 'flip-documents[markitdown] @ git+https://github.com/lavallee/flip-documents'
 flip-documents extract ./capture/report.pdf ./reading.md
 flip-documents cells workbook.xlsx cells.json
 ```
@@ -62,7 +63,7 @@ runs formulas, opens linked workbooks, or rewrites the original.
 
 ## Flip integration
 
-Requires Flip 0.22 or newer. Add these lanes to your chosen Flip configuration:
+Requires [Flip](https://lavallee.github.io/flip/) 0.22 or newer (`uv tool install flip-notebook`). Add these lanes to your chosen Flip configuration:
 
 ```toml
 [fetchers.web]
